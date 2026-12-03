@@ -1,0 +1,14 @@
+name: spec
+on:
+  push:
+    paths: ["api-spec/**"]
+  pull_request:
+    paths: ["api-spec/**"]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npx @redocly/cli@latest lint api-spec/openapi.yaml --config api-spec/redocly.yaml

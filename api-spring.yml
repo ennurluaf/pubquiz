@@ -1,0 +1,32 @@
+name: api-node
+on:
+  push:
+    paths: ["api-node/**", "database/**", "api-spec/**"]
+  pull_request:
+    paths: ["api-node/**", "database/**", "api-spec/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: pubquiz }
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USER: root
+      DB_PASS: root
+      DB_NAME: pubquiz
+      JWT_SECRET: ${{ secrets.JWT_SECRET_TEST }}
+    defaults:
+      run: { working-directory: api-spring }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: bash ../database/build.sh
+      - run: ./mvnw -B verify
+

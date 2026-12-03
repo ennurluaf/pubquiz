@@ -1,0 +1,28 @@
+name: db
+on:
+  push:
+    paths: ["database/**"]
+  pull_request:
+    paths: ["database/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: 4761
+          MYSQL_DATABASE: pubquiz
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 192.168.131.186 -p 4761"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 192.168.131.186
+      DB_USER: joey
+      DB_PASS: 4761
+      DB_NAME: pubquiz
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash database/build.sh
+      - run: bash database/tests/run_tests.sh
