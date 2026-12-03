@@ -1,0 +1,39 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets
+.env
+*.env
+!*.env.example
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+local.properties
+
+# Android
+*.apk
+*.aab
+captures/
+
+# iOS
+ios/**/xcuserdata/
+ios/**/DerivedData/
+*.xcuserstate
+
+# Docs build
+api-spec/dist/
+
+# DB dumps
+database/backup/*.sql.gz
